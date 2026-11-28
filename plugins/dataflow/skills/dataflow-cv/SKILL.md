@@ -1,12 +1,12 @@
 ---
 name: dataflow-cv
-description: Use the dataflow-cv library (v4.0.0+) — CLI commands (analyse stats/split/filter/partition/sample (stats --kpts-config), convert yolo2coco/yolo2labelme/labelme2yolo/labelme2coco/coco2yolo/coco2labelme with --pose/--kpts-config/--save-kpts-config, visualize yolo/labelme/coco with --pose/--kpts-config, evaluate detection/segmentation/keypoints with --prf1) and Python API (label handlers with pose keypoints, Keypoints model, 5 analysers, 3 converters, 3 visualizers, 3 evaluators, compute_pr_f1, LogConfig/LogManager). Use when working with dataflow-cv — building dataset pipelines, converting YOLO/LabelMe/COCO annotations, evaluating detections, debugging dataflow-cv errors — and whenever the user asks anything about dataflow-cv — CLI usage, API signatures, metric computation, format conversion rules, or install extras — even if they only ask a question rather than request an action. Do not use for other CV libraries, generic OpenCV usage, or general numpy questions.
+description: Use the dataflow-cv library (v4.0.x pinned) — CLI commands (analyse stats/split/filter/partition/sample (stats --kpts-config), convert yolo2coco/yolo2labelme/labelme2yolo/labelme2coco/coco2yolo/coco2labelme with --pose/--kpts-config/--save-kpts-config, visualize yolo/labelme/coco with --pose/--kpts-config, evaluate detection/segmentation/keypoints with --prf1) and Python API (label handlers with pose keypoints, Keypoints model, 5 analysers, 3 converters, 3 visualizers, 3 evaluators, compute_pr_f1, LogConfig/LogManager). Use when working with dataflow-cv — building dataset pipelines, converting YOLO/LabelMe/COCO annotations, evaluating detections, debugging dataflow-cv errors — and whenever the user asks anything about dataflow-cv — CLI usage, API signatures, metric computation, format conversion rules, or install extras — even if they only ask a question rather than request an action. Do not use for other CV libraries, generic OpenCV usage, or general numpy questions.
 allowed-tools: Bash, Read
 ---
 
 # DataFlow-CV Skill
 
-Reference for operating the dataflow-cv library (v4.0.0+): dataset analysis, format conversion, visualization, and evaluation across YOLO, LabelMe, and COCO annotation formats, via CLI and Python API. Pose (keypoint) support: read/write/convert/visualize/evaluate in all three formats (convert since 3.4.0, evaluate since 3.5.0).
+Reference for operating the dataflow-cv library v4.0.x (major.minor pinned, patch tolerated): dataset analysis, format conversion, visualization, and evaluation across YOLO, LabelMe, and COCO annotation formats, via CLI and Python API. Pose (keypoint) support: read/write/convert/visualize/evaluate in all three formats (convert since 3.4.0, evaluate since 3.5.0).
 
 ## When to Use
 
@@ -16,19 +16,26 @@ Reference for operating the dataflow-cv library (v4.0.0+): dataset analysis, for
 - Visualizing annotations or evaluating detections/segmentations (mAP or P/R/F1)
 - Answering any question about dataflow-cv — usage, formats, metrics, install — question-only requests count
 
-## Step 0: Version Check (Mandatory)
+## Step 0: Version Gate (Mandatory)
 
-Before executing anything:
+This skill is **pinned to v4.0.x** — the installed dataflow-cv must match on major.minor (patch drift such as 4.0.1 is accepted).
+
+Run the check **in the environment where dataflow-cv will be used** (the project's venv/interpreter — not a different global python):
 
 ```bash
 python -c "from importlib.metadata import version; print(version('dataflow-cv'))"
 ```
 
+Compare the installed version's major.minor against **4.0**:
+
 | Situation | Action |
 |---|---|
-| Not installed | Offer install: `pip install dataflow-cv` (add the `[coco]` extra for pycocotools features). Answer from this document; execute nothing. |
-| `< 4.0.0` | Warn that this skill documents the 4.0.0 surface; suggest `pip install -U "dataflow-cv>=4.0.0"`. Degraded mode: proceed, but re-verify every flag with `--help` before composing commands. |
-| `>= 4.0.0` | Proceed. |
+| Not installed | Offer install of the pinned version: `pip install -U "dataflow-cv==4.0.*"` (add the `[coco]` extra for pycocotools features). Answer from this document; execute nothing. |
+| Older (e.g. 3.6.x) | Say the skill documents 4.0.x and the installed version predates it; offer `pip install -U "dataflow-cv==4.0.*"`. **Block execution** (CLI commands, API code) until aligned. |
+| Newer (e.g. 4.1.x) | The skill is outdated. Suggest `/plugin update`; if still newer after updating, the skill itself needs rebasing — say so and **block execution**. |
+| `4.0.x` | Proceed. |
+
+**Blocking scope**: on mismatch, never compose or run `dataflow-cv` commands and never write code calling the dataflow Python API. Conceptual questions (format rules, metric definitions, conversion semantics) may proceed with a one-line caveat that details may differ from the installed version.
 
 Extras: `[coco]` installs pycocotools — required for `evaluate` and `--do-rle`; `[dev]` = test/lint stack.
 
@@ -164,8 +171,8 @@ The dataflow-cv repo ships test fixtures under `assets/test_data/` and runnable 
 
 ## Bootstrap (First Use in a New Project)
 
-No configuration — this skill is self-contained; nothing is appended to the project CLAUDE.md. First use = run Step 0; if dataflow-cv is missing, offer the install commands and answer from this document.
+No configuration — this skill is self-contained; nothing is appended to the project CLAUDE.md. First use = run Step 0 (version gate); if dataflow-cv is missing, offer the pinned install; if misaligned, surface the alignment options and block execution accordingly.
 
 ## Required Configuration
 
-None. Requirements: `dataflow-cv>=4.0.0` (Step 0); `[coco]` extra only for `evaluate` / `--do-rle`.
+None. Requirements: `dataflow-cv==4.0.x` (Step 0 gate — major.minor pinned, patch tolerated); `[coco]` extra only for `evaluate` / `--do-rle`.
