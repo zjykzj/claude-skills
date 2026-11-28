@@ -10,11 +10,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Version gate pins the skill to v4.0.x**: Step 0 now requires the installed dataflow-cv to match the documented major.minor (patch drift tolerated); on mismatch execution is blocked with directional remediation (upgrade dataflow-cv to 4.0.x, or `/plugin update` when the skill is outdated) while conceptual questions proceed with a caveat.
-- **`maestro` commit & release skills read the Public Surface**: CLAUDE.md now declares what is user-visible per project; the commit skill uses it to gate CHANGELOG entries, the release skill filters the semver table to public-surface commits and checks `[Unreleased]` consistency — both prompt to add the section when missing, and `maestro:claude`'s recommended structure gains it.
 
 ### Fixed
 
 - **`dataflow-cv` skill corrected to the real 4.0.0 surface**: the CLI tree gains `evaluate keypoints`, the Python API lists `KeypointEvaluator`, and the LabelMe pose gotchas document the v=1 ↔ `difficult` round-trip (replacing the removed v=1→v=2 degradation rule).
+
+## [maestro-4.5.0] - 2026-11-28
+
+### Added
+
+- **`maestro` commit & release skills read the Public Surface**: CLAUDE.md now declares what is user-visible per project; the commit skill uses it to gate CHANGELOG entries, the release skill filters the semver table to public-surface commits and checks `[Unreleased]` consistency — both prompt to add the section when missing, and `maestro:claude`'s recommended structure gains it.
 
 ## [dataflow-4.0.0] - 2026-11-21
 
