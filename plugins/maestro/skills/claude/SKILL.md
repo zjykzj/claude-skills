@@ -25,6 +25,7 @@ Apply these principles when writing or modifying CLAUDE.md.
 
 ## Quick Reference (Read First) — critical rules, architecture summary, common tasks
 ## Project Overview
+## Public Surface — what is user-visible (CLI, public API, documented behavior); internal changes neither enter CHANGELOG nor affect semver (read by the commit & release skills)
 ## Specifications — point to specs/, declare spec authority, CLAUDE.md vs specs boundary table
 ## Architecture — module dependency diagram, hard constraints, data flow pipeline
 ## Critical Implementation Details — most error-prone areas, with cross-references to related gotchas
@@ -38,6 +39,7 @@ Apply these principles when writing or modifying CLAUDE.md.
 - **Quick Reference**: 5-second scan for the most frequent actions. Distills ~600 lines into ~20. Always at the top.
 - **Cross-references**: Critical Implementation Details link to related gotcha categories (`> **Related gotchas**: [Coordinate Systems](#coordinate-systems)`), and vice versa — bidirectional navigation.
 - **Content boundary table**: A table in "Specs vs CLAUDE.md" showing what belongs where — prevents scope creep in both directions.
+- **Public Surface**: declares what is user-visible so the commit & release skills can filter CHANGELOG entries and semver bumps; projects without it get prompted to add it on first commit/release.
 
 ## Development Commands Section
 

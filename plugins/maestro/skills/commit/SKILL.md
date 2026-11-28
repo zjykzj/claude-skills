@@ -68,6 +68,8 @@ If the file exists but has no `[Unreleased]` section, create it above the most r
 
 Rule of thumb: **no user-visible difference → no entry**. This covers pure-internal refactors, doc-only edits, version bump commits (the release skill renames the `[Unreleased]` section at release time) and commits that only modify `CHANGELOG.md`.
 
+**What counts as user-visible**: read the project's `## Public Surface` section in CLAUDE.md (CLI surface, public API, documented behavior). If the section is missing, ask the user to add it once (bootstrap — same pattern as `{{AI_MODEL_NAME}}`); until it exists, treat everything as user-visible (conservative default: when in doubt, add the entry).
+
 **Entry format, bounded**: `- **Bold summary**: description.` — one physical line, at most ~3 sentences, ≤400 characters, covering **what changed** and **why it matters to the user**. Root cause, measurements, test names and trade-offs belong in the commit body, never here. One entry per logical change; closely related changes may share one entry. Follow the existing *format*, not the existing *length*. Order subsections Added → Changed → Deprecated → Removed → Fixed → Security — the Keep a Changelog spec's six section types, in spec order. The bound is mechanically enforced by the plugin's PreToolUse hook (`skills/commit/scripts/changelog-bound-check.sh`, blocks overlong entries on every CHANGELOG.md edit) — if it blocks, compress the entry and retry.
 
 **Legacy entries are not precedent**: essay-length entries already in the file predate this bound — usually written by a stale pre-4.3.0 plugin snapshot (tell the user `/plugin update` may be due). Never match their length; trim them opportunistically when touching the file.

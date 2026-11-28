@@ -14,7 +14,9 @@ The release has two phases: **Phase A — Local** (Steps 0-3: determine, bump, c
 
 ### Step 0: Determine Version Number
 
-Review `git log` since the last tag. Classify each commit's conventional commit type into semver:
+First, read the project's `## Public Surface` section in CLAUDE.md — the declaration of what is user-visible (CLI surface, public API, documented behavior). If the section is missing, **prompt the user to add it** (one-time bootstrap; until then assume everything is public — over-bumping beats under-bumping). Never fail the release over a missing section.
+
+Review `git log` since the last tag. Classify each commit's conventional commit type into semver, **counting only commits that touch the public surface** — internal-only commits (per the declaration) are ignored by the table:
 
 | Commit Type(s) | Semver | Example |
 |---------------|--------|---------|
@@ -22,9 +24,11 @@ Review `git log` since the last tag. Classify each commit's conventional commit 
 | `feat:` | **MINOR** (1.6.2 → 1.7.0) | New public API, new CLI flag, new feature |
 | `feat!:` / `fix!:` or `BREAKING CHANGE` in the commit body | **MAJOR** (1.7.0 → 2.0.0) | Remove public API, change default behavior |
 
-**Rule:** the highest-severity commit wins. If all commits are `docs`/`refactor`/`chore` → PATCH. If any `feat` → MINOR. If any breaking change → MAJOR.
+**Rule:** the highest-severity commit wins. If all commits are `docs`/`refactor`/`chore` → PATCH. If any public-surface `feat` → MINOR. If any breaking change → MAJOR.
 
 **Concrete check:** before picking a version, look at the `## [Unreleased]` section you're about to rename. If `### Added` is empty (no new features) → PATCH. If any entry is marked `(breaking)` → MAJOR.
+
+**Consistency check:** if `git log` since the last tag shows `feat`/`fix` commits touching public-surface paths with no matching `[Unreleased]` entry, stop and ask — either the entry is missing (add it per the commit skill rules) or the change is internal (accept and continue).
 
 ### Step 1: Bump Version
 
