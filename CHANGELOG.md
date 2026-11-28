@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **`dataflow-cv` skill corrected to the real 4.0.0 surface**: the CLI tree gains `evaluate keypoints`, the Python API lists `KeypointEvaluator`, and the LabelMe pose gotchas document the v=1 ↔ `difficult` round-trip (replacing the removed v=1→v=2 degradation rule).
+
 ## [dataflow-4.0.0] - 2026-11-21
 
 - **`dataflow-cv` skill rebased to the 4.0.0 surface**: version gate warns below 4.0.0; 4.0.0 is the milestone release — det/seg/pose complete across all four modules; skill content refreshed (str/Path API widening, PRF1 DT-score validation, correct IoU-type labels, LabelMe v=1 difficult-flag round-trip) and the evaluator count corrected to 3; plugin version mirrors upstream 4.0.0.

@@ -39,7 +39,7 @@ Extras: `[coco]` installs pycocotools — required for `evaluate` and `--do-rle`
 - `analyse` — `stats` · `split` · `filter` · `partition` · `sample`
 - `convert` — `yolo2coco` · `yolo2labelme` · `labelme2yolo` · `labelme2coco` · `coco2yolo` · `coco2labelme`
 - `visualize` — `yolo` · `labelme` · `coco`
-- `evaluate` — `detection` · `segmentation`
+- `evaluate` — `detection` · `segmentation` · `keypoints`
 
 **Hard rule**: `dataflow-cv <group> <subcommand> --help` is the authoritative option list. Run it before composing any command — never hardcode options from memory.
 
@@ -106,7 +106,7 @@ YoloAndCocoConverter("yolo", "coco", log_config=log).convert(source_path, target
 
 # Visualizers (dataflow.visualize): YOLO / LabelMe / COCOVisualizer (kwargs: is_show, is_save, output_dir)
 
-# Evaluators (dataflow.evaluate): DetectionEvaluator / SegmentationEvaluator / compute_pr_f1
+# Evaluators (dataflow.evaluate): DetectionEvaluator / SegmentationEvaluator / KeypointEvaluator / compute_pr_f1
 from dataflow.evaluate import compute_pr_f1
 r = compute_pr_f1(gt_source, dt_source, iou_threshold=0.5, confidence_threshold=0.0,
                   iou_type="bbox", method="macro")  # -> PRF1Result
@@ -156,9 +156,9 @@ The dataflow-cv repo ships test fixtures under `assets/test_data/` and runnable 
 - [*] LabelMe images may be absent without warning when the JSON has valid `imageWidth`/`imageHeight`.
 - [*] YOLO prediction lines: 6 tokens detection / even tokens segmentation vs 5 / odd for labels.
 - [!] YOLO pose mode is **explicit** (`pose=True` / `--pose`) — a 5+3k pose row can collide with segmentation token counts; k is fixed per dataset (3.3.0).
-- [*] LabelMe pose convention (3.3.0): one instance = `point` shapes (keypoint-name labels) + a `rectangle` (class + bbox) sharing a `group_id`; the rectangle is required; a `point` without `group_id` is a parse error.
+- [*] LabelMe pose convention (3.3.0): one instance = `point` shapes (keypoint-name labels) + a `rectangle` (class + bbox) sharing a `group_id`; the rectangle is required; a `point` without `group_id` is a parse error; v=1 visibility (labeled but not visible) round-trips via the point shape's `difficult` flag (read: `difficult` → v=1; write: v=1 → `difficult=True` — before 4.0.0 it was lost).
 - [*] Keypoint-definition YAML (3.3.0): `keypoints` global list / `classes` per-class (X-AnyLabeling compatible) + optional `skeleton`/`sigmas`; v=0 keypoints are stored at (0, 0) and COCO `num_keypoints` is recomputed on write.
-- [*] Pose conversion rules (3.4.0): pose mode enforces a dataset-wide k (first object sets it); COCO→LabelMe degrades v=1 to v=2 with a warning; `--save-kpts-config` sidecars filter out-of-range skeleton edges (the official COCO person skeleton contains index 17 for 17 keypoints).
+- [*] Pose conversion rules (3.4.0): pose mode enforces a dataset-wide k (first object sets it); COCO→LabelMe writes v=1 as the point shape's `difficult` flag (4.0.0; previously degraded to v=2 with a warning); `--save-kpts-config` sidecars filter out-of-range skeleton edges (the official COCO person skeleton contains index 17 for 17 keypoints).
 - [*] Keypoint evaluation (3.5.0): pycocotools yields **10** stats for `iouType='keypoints'` (no small scale, maxDets=20) — `EvaluationMetrics.ar_max_20` carries the AR and the 12-metric slots stay -1.0; `compute_pr_f1(iou_type='keypoints')` treats the IoU threshold as the OKS threshold.
 - [*] Keypoint statistics (3.6.0): `analyse stats --kpts-config` reports per-keypoint labeling rates — for YOLO sources the flag is required to parse pose rows at all; k consistency across objects/paths is enforced (mixed-k datasets are an error).
 
