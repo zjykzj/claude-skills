@@ -6,6 +6,17 @@ This file provides guidance to Claude Code when working with this repository.
 
 claude-skills is a Claude Code plugin marketplace hosting two plugins, distributed via plugin install instead of copied files: `maestro` — reusable development workflow skills (`/maestro:spec`, `/maestro:commit`, `/maestro:release`, `/maestro:claude`); `dataflow` — the dataflow-cv library usage skill (`/dataflow:dataflow-cv`).
 
+## Public Surface
+
+User-visible = what plugin users receive via `/plugin install` / `/plugin update`:
+
+- **Skill content**: `plugins/<plugin>/skills/<name>/SKILL.md`
+- **Plugin metadata**: `plugins/<plugin>/.claude-plugin/plugin.json` (its `version` gates `/plugin update`)
+- **Marketplace manifest**: `.claude-plugin/marketplace.json`
+- **Hooks**: `plugins/<plugin>/hooks/`
+
+Everything else (evals, `docs/`, scripts, repo tooling) is **internal** — internal changes do not enter CHANGELOG and do not affect plugin versions. Repo-level docs (README etc.) are judged case-by-case: they may warrant a CHANGELOG entry but never a version bump.
+
 ## Key Conventions
 
 - **Skills live in** `plugins/<plugin>/skills/<name>/SKILL.md`; each skill ends with "Bootstrap" (first-use config auto-setup) and "Required Configuration" sections
