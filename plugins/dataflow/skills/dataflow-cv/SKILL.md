@@ -8,6 +8,8 @@ allowed-tools: Bash, Read
 
 Reference for operating the dataflow-cv library v4.0.x (major.minor pinned, patch tolerated): dataset analysis, format conversion, visualization, and evaluation across YOLO, LabelMe, and COCO annotation formats, via CLI and Python API. Pose (keypoint) support: read/write/convert/visualize/evaluate in all three formats (convert since 3.4.0, evaluate since 3.5.0).
 
+Content sources: CLI structure from `dataflow-cv --help`, Python API from `__all__` exports + `docs/api.md`, behavior from the user manual and CHANGELOG — internal implementation details are intentionally out of scope.
+
 ## When to Use
 
 - Building or debugging dataset pipelines that involve dataflow-cv
