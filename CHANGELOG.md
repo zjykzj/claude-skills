@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [dataflow-4.0.1] - 2026-11-28
+
 ### Changed
 
 - **Version gate pins the skill to v4.0.x**: Step 0 now requires the installed dataflow-cv to match the documented major.minor (patch drift tolerated); on mismatch execution is blocked with directional remediation (upgrade dataflow-cv to 4.0.x, or `/plugin update` when the skill is outdated) while conceptual questions proceed with a caveat.
