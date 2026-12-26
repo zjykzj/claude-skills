@@ -1,6 +1,6 @@
 ---
 name: claude
-description: Write or update CLAUDE.md following project conventions. Use when adding gotchas, restructuring CLAUDE.md, or updating project documentation.
+description: Write or update CLAUDE.md following project conventions. Use proactively when adding gotchas, restructuring CLAUDE.md, updating project documentation, or when the user says "项目说明", "更新 CLAUDE", "补充 CLAUDE.md", "写 CLAUDE.md", or asks about CLAUDE.md structure and project guidance.
 allowed-tools: Bash, Read, Write, Edit, Glob, Grep
 ---
 

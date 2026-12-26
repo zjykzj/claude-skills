@@ -1,6 +1,6 @@
 ---
 name: release
-description: Bump the project version and publish a GitHub release in two phases: local (bump, commit, tag) then optional remote (push, GitHub release). Use when releasing a new version — locally or published — and whenever the user asks anything about the release process — which semver bump to pick from the commit history, version bump locations, the release commit message format, tagging and pushing the release, local-only releases, or renaming the CHANGELOG [Unreleased] section — even if they only ask a question rather than request a release.
+description: Bump the project version and publish a GitHub release in two phases: local (bump, commit, tag) then optional remote (push, GitHub release). Use proactively whenever the user asks to release, publish, tag, bump the version, or says "发布", "发版", "打 tag", "推送发布", "版本号", "CHANGELOG", or asks anything about the release process — which semver bump to pick from the commit history, version bump locations, the release commit message format, tagging and pushing the release, local-only releases, or renaming the CHANGELOG [Unreleased] section — even if they only ask a question rather than request a release. Invoke this skill before any release tag or GitHub Release; do not wait for an explicit /maestro:release command.
 allowed-tools: Bash, Read, Edit, Grep, Write
 ---
 

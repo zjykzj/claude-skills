@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Create git commits following project conventions. Use when committing code or preparing a commit message, and whenever the user asks anything about commit conventions — the commit message format, Conventional Commit type classification, the mandatory Co-Authored-By lines, or CHANGELOG maintenance rules (subsections, breaking-change marking, what to skip) — even if they only ask a question rather than request a commit.
+description: Create git commits following project conventions. Use proactively whenever the user asks to commit, save changes, or says "提交", "commit", "暂存提交", "写提交信息", or asks about commit conventions — the commit message format, Conventional Commit type classification, the mandatory Co-Authored-By lines, or CHANGELOG maintenance rules (subsections, breaking-change marking, what to skip) — even if they only ask a question rather than request a commit. Invoke this skill before any git commit; do not wait for an explicit /maestro:commit command.
 allowed-tools: Bash, Read, Edit, Write
 ---
 
