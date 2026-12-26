@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [maestro-4.5.1] - 2026-12-26
+
 ### Changed
 
 - **Skill descriptions now include Chinese trigger phrases and proactive invocation**: `commit`, `release`, `spec`, and `claude` descriptions explicitly cover requests such as "提交", "发布", "规范", and "更新 CLAUDE.md" so the model invokes the matching skill without requiring an explicit slash command.
